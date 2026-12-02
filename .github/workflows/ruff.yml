@@ -1,4 +1,4 @@
-name: Ruff  #Nom affiché dans les actions de github
+name: Qualité du code  #Nom affiché dans les actions de github
 
 on: #Définit quand la vérification se lance
   push:
@@ -15,3 +15,13 @@ jobs: #contient la liste des tâches à exécuter. Ici, il n’y en a qu’une, 
       - run: pip install ruff==0.17.5  #run: veut dire « exécute cette commande », exactement comme dans votre terminal. Ici, on installe Ruff dans la même version que chez vous, pour que GitHub et votre machine donnent les mêmes résultats.
       - run: ruff check .   #Cherche les erreurs dans le code
       - run: ruff format --check . #Vérifie que le code est bien formaté, sans rien modifier, grâce à --check
+
+  tests:  #Tests unitaires
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: pytest
